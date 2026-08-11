@@ -1,0 +1,141 @@
+# f5c
+
+TAFFISH package `1.6-r1` for [f5c 1.6](https://github.com/hasindu2008/f5c), a command-line toolkit for Oxford Nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation.
+
+Package identity:
+
+- name: `f5c`
+- command: `taf-f5c`
+- kind: `tool`
+- version: `1.6-r1`
+- image: `ghcr.io/taffish/f5c:1.6-r1`
+- native platforms: `linux/amd64`, `linux/arm64`
+- upstream release: `v1.6`
+- runtime identity: `F5C 1.6`
+- TAFFISH app license: Apache-2.0
+
+## Installation
+
+```bash
+taf install f5c
+```
+
+## What is included
+
+- `f5c index`
+- `f5c call-methylation`
+- `f5c eventalign`
+- `f5c resquiggle`
+- `f5c meth-freq`
+- `f5c freq-merge`
+- FAST5 through HDF5, including the ONT VBZ HDF5 plugin
+- SLOW5/BLOW5 with zstd support
+- HTSlib-backed BAM/BAI and FASTA access
+- Built-in R9, R10 and RNA004 model paths provided by f5c 1.6
+
+This release is a CPU build for native `linux/amd64` and `linux/arm64`. Upstream CUDA and experimental ROCm builds are separate accelerator variants and are not included in this image.
+
+## Usage
+
+The TAFFISH wrapper keeps the upstream executable explicit for subcommands:
+
+```bash
+taf-f5c f5c --help
+taf-f5c f5c index --help
+taf-f5c f5c call-methylation --help
+```
+
+For a typical SLOW5/BLOW5 analysis, prepare basecalled reads, a coordinate-sorted and indexed BAM, a reference FASTA, and the corresponding signal file:
+
+```bash
+taf-f5c f5c index --slow5 reads.blow5 reads.fastq
+
+taf-f5c f5c call-methylation \
+  -r reads.fastq \
+  -b reads.sorted.bam \
+  -g reference.fa \
+  --slow5 reads.blow5 \
+  -t 8 > methylation.tsv
+
+taf-f5c f5c meth-freq \
+  -i methylation.tsv \
+  -o methylation-frequency.tsv
+```
+
+For event alignment:
+
+```bash
+taf-f5c f5c eventalign \
+  -r reads.fastq \
+  -b reads.sorted.bam \
+  -g reference.fa \
+  --slow5 reads.blow5 \
+  --print-read-names \
+  -t 8 > eventalign.tsv
+```
+
+For FAST5 input, replace the SLOW5 index command with a directory-based index:
+
+```bash
+taf-f5c f5c index -d fast5-directory reads.fastq
+```
+
+Files in the current working directory are available to the container through the normal TAFFISH runtime mapping. Use paths beneath that working directory, or configure an additional runtime bind mount when data live elsewhere.
+
+Current TAFFISH automatic command mode reconstructs the container command as a
+shell command line. Prefer paths without whitespace. If a path contains spaces,
+pass literal single quotes as part of that argument so the generated command
+preserves one path, for example:
+
+```bash
+taf-f5c f5c index \
+  --slow5 "'data/reads signal.blow5'" \
+  "'data/reads input.fastq'"
+```
+
+This literal-quote form has been verified through the generated wrapper; normal
+shell quoting without the embedded single quotes is insufficient in the current
+TAFFISH command-mode implementation.
+
+## Input and preprocessing boundaries
+
+f5c does not basecall reads, align reads, sort/index BAM files, convert POD5 to FAST5/SLOW5, or convert FAST5 to SLOW5/BLOW5. Prepare those artifacts with appropriate upstream tools such as a basecaller, aligner, SAMtools, `slow5tools`, or `blue-crab`. The image does not silently invoke any of those executables and its HTSlib build intentionally disables remote URL/cloud input backends.
+
+The reads file, signal file and BAM must describe the same read identifiers. A BAM index (`.bai`) and a reference FASTA index (`.fai`) are normally required by analysis commands. `f5c index` creates the reads database and the SLOW5/BLOW5 index when needed.
+
+Modern FAST5 data may use ONT VBZ compression. This package includes ONT VBZ plugin 1.0.13 and sets `HDF5_PLUGIN_PATH` automatically. POD5 is not a direct f5c 1.6 input format.
+
+## Output boundaries
+
+- `call-methylation` writes per-read methylation calls, usually to stdout.
+- `meth-freq` aggregates per-read calls into site/group frequencies.
+- `eventalign` supports TSV plus upstream PAF, SAM and m6Anet-oriented modes.
+- `resquiggle` supports TSV and PAF output.
+- `freq-merge` merges two or more f5c methylation-frequency tables.
+
+Output interpretation, thresholds, pore/model selection and scientific validation remain analysis-specific. See the [upstream command reference](https://hasindu2008.github.io/f5c/docs/commands) and [output documentation](https://hasindu2008.github.io/f5c/docs/output).
+
+## Testing scope
+
+The offline smoke suite independently checks the exact runtime identity, every
+public command interface, SLOW5/BLOW5 indexing, methylation calling,
+event alignment, resquiggling, both frequency utilities, a real FAST5
+methylation path, and ONT VBZ-compressed FAST5 access. Each formal smoke mode
+creates its own inputs and outputs in a fresh container.
+
+These tiny fixtures validate packaging and runtime integration. They do not
+replace production-scale benchmarking, GPU validation, pore/model selection,
+or study-level scientific validation.
+
+## Reproducibility and licensing
+
+The image builds the exact `v1.6` source archive at commit `e8e3942e65a095c05412ca9b15035214cb509e1e`, verifies source downloads by SHA-256, builds the upstream-selected HTSlib 1.9 locally with remote backends disabled, and uses a checksum-locked minimal HDF5 1.10.8 shared build for local FAST5/VBZ access. It records Debian package and source provenance inside `/opt/f5c/share/provenance/`.
+
+The TAFFISH app repository is Apache-2.0. f5c and bundled slow5lib are MIT-licensed; f5c documents Scrappie-derived MPL-2.0 code, the bundled ONT VBZ plugin is MPL-2.0, and HDF5 retains its upstream license. License texts are retained in `/opt/f5c/share/licenses/`.
+
+## Upstream
+
+- Source: <https://github.com/hasindu2008/f5c>
+- Release: <https://github.com/hasindu2008/f5c/releases/tag/v1.6>
+- Manual: <https://hasindu2008.github.io/f5c/docs/commands>
+- DOI: <https://doi.org/10.1186/s12859-020-03697-x>

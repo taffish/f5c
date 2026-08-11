@@ -1,0 +1,50 @@
+[package]
+name = "f5c"
+kind = "tool"
+version = "1.6"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/f5c"
+
+[command]
+name = "taf-f5c"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/f5c:1.6-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["nanopore", "epigenomics", "methylation", "signal-processing", "long-read"]
+keywords = ["f5c", "Oxford Nanopore", "FAST5", "SLOW5", "BLOW5", "methylation", "eventalign", "resquiggle", "m6anet", "R9", "R10", "RNA004"]
+description = "f5c 1.6 CPU toolkit for nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation."
+
+[upstream]
+name = "f5c"
+type = "github"
+repo = "hasindu2008/f5c"
+homepage = "https://hasindu2008.github.io/f5c/"
+manual = "https://hasindu2008.github.io/f5c/docs/commands"
+release_url = "https://github.com/hasindu2008/f5c/releases/tag/v1.6"
+downloads = "https://github.com/hasindu2008/f5c/archive/refs/tags/v1.6.tar.gz"
+version = "1.6"
+commit = "e8e3942e65a095c05412ca9b15035214cb509e1e"
+license = "MIT; bundled Scrappie-derived code and VBZ plugin components under MPL-2.0"
+citation = "Gamaarachchi H et al. GPU accelerated adaptive banded event alignment for rapid comparative nanopore signal analysis. BMC Bioinformatics 21, 343 (2020)."
+doi = "10.1186/s12859-020-03697-x"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 600
+exist = ["f5c", "sh", "awk", "grep", "head", "ldd", "mktemp", "wc"]
+test = ["/opt/f5c/share/testdata/f5c-smoke.sh identity /tmp/taf-f5c-index-identity-$$", "/opt/f5c/share/testdata/f5c-smoke.sh interfaces /tmp/taf-f5c-index-interfaces-$$", "/opt/f5c/share/testdata/f5c-smoke.sh index /tmp/taf-f5c-index-index-$$", "/opt/f5c/share/testdata/f5c-smoke.sh call-methylation /tmp/taf-f5c-index-methylation-$$", "/opt/f5c/share/testdata/f5c-smoke.sh eventalign /tmp/taf-f5c-index-eventalign-$$", "/opt/f5c/share/testdata/f5c-smoke.sh resquiggle /tmp/taf-f5c-index-resquiggle-$$", "/opt/f5c/share/testdata/f5c-smoke.sh meth-freq /tmp/taf-f5c-index-meth-freq-$$", "/opt/f5c/share/testdata/f5c-smoke.sh freq-merge /tmp/taf-f5c-index-freq-merge-$$", "/opt/f5c/share/testdata/f5c-smoke.sh fast5 /tmp/taf-f5c-index-fast5-$$", "/opt/f5c/share/testdata/f5c-smoke.sh vbz /tmp/taf-f5c-index-vbz-$$"]
