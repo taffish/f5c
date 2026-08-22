@@ -23,7 +23,7 @@ copy_signal_case() {
 case "$mode" in
     buildtime)
         reset_work
-        test "$(f5c --version)" = 'F5C 1.6'
+        test "$(f5c --version)" = 'F5C 1.7'
         f5c --help 2>&1 | grep -F 'call-methylation' >/dev/null
         printf 'chromosome\tstart\tend\tread_name\tlog_lik_ratio\tlog_lik_methylated\tlog_lik_unmethylated\tnum_calling_strands\tnum_cpgs\tsequence\n' \
           > "$work/meth.tsv"
@@ -33,14 +33,14 @@ case "$mode" in
         ;;
     identity)
         reset_work
-        test "$(f5c --version)" = 'F5C 1.6'
+        test "$(f5c --version)" = 'F5C 1.7'
         test -s /opt/f5c/share/licenses/f5c/LICENSE
         test -s /opt/f5c/share/licenses/slow5lib/LICENSE
         test -s /opt/f5c/share/licenses/streamvbyte/LICENSE
         test -s /opt/f5c/share/licenses/hdf5/COPYING
         test -s /opt/f5c/share/licenses/vbz/LICENCE.txt
         test -x /opt/f5c/hdf5/lib/plugin/libvbz_hdf_plugin.so
-        grep -Fx 'upstream_commit=e8e3942e65a095c05412ca9b15035214cb509e1e' \
+        grep -Fx 'upstream_commit=08441cd9dbc7e48f4a5a977da3a739625f612f12' \
           /opt/f5c/share/provenance/source.txt >/dev/null
         grep -Fx 'hdf5_source_sha256=6fcaf2e5f10bb758d2d5fafa7bd0fd560d4047faf6b397fe1278c06e4e9f3564' \
           /opt/f5c/share/provenance/source.txt >/dev/null
@@ -53,6 +53,7 @@ case "$mode" in
         f5c index --help 2>&1 | grep -F -- '--slow5 FILE' >/dev/null
         f5c call-methylation --help 2>&1 | grep -F 'methylation' >/dev/null
         f5c eventalign --help 2>&1 | grep -F -- '--m6anet' >/dev/null
+        f5c eventalign --help 2>&1 | grep -F -- '--read-kmer' >/dev/null
         f5c meth-freq --help 2>&1 | grep -F 'methcalls.tsv' >/dev/null
         f5c freq-merge --help 2>&1 | grep -F 'input1.tsv' >/dev/null
         f5c resquiggle --help 2>&1 | grep -F 'signals.blow5' >/dev/null
@@ -85,9 +86,11 @@ case "$mode" in
         f5c eventalign \
           -r "$work/reads.fasta" -b "$work/reads.sorted.bam" -g "$work/ref.fa" \
           --slow5 "$work/reads.blow5" --secondary=yes --min-mapq=0 \
-          --print-read-names -t 1 -K 8 -B 100K > "$work/eventalign.tsv"
+          --print-read-names --read-kmer -t 1 -K 8 -B 100K > "$work/eventalign.tsv"
         test "$(wc -l < "$work/eventalign.tsv")" -gt 1
         head -n 1 "$work/eventalign.tsv" | grep -F 'reference_kmer' >/dev/null
+        head -n 1 "$work/eventalign.tsv" | grep -F 'read_pos' >/dev/null
+        head -n 1 "$work/eventalign.tsv" | grep -F 'read_kmer' >/dev/null
         grep -F 'fa9ad683-35c5-4dad-a3af-de7a86b1ffa8' "$work/eventalign.tsv" >/dev/null
         ;;
     resquiggle)

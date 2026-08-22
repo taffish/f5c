@@ -1,4 +1,4 @@
-f5c 1.6-r1 - nanopore signal analysis
+f5c 1.7-r1 - nanopore signal analysis
 
 USAGE
   taf-f5c f5c COMMAND [OPTIONS]
@@ -37,6 +37,12 @@ EVENT ALIGNMENT
     -r reads.fastq -b reads.sorted.bam -g reference.fa \
     --slow5 reads.blow5 --print-read-names -t 8 > eventalign.tsv
 
+  Experimental read-kmer output adds read_pos and read_kmer columns:
+    taf-f5c f5c eventalign \
+      -r reads.fastq -b reads.sorted.bam -g reference.fa \
+      --slow5 reads.blow5 --print-read-names --read-kmer \
+      -t 8 > eventalign-with-read-kmers.tsv
+
 FAST5 EXAMPLE
   taf-f5c f5c index -d fast5-directory reads.fastq
 
@@ -61,7 +67,7 @@ PATHS AND FILES
 BOUNDARIES
   This is a CPU-only build for native linux/amd64 and linux/arm64.
   CUDA and experimental ROCm upstream variants are not included.
-  POD5 is not a direct f5c 1.6 input format.
+  POD5 is not a direct f5c 1.7 input format.
   f5c does not basecall, align, sort/index BAM, or convert signal formats.
   Prepare those inputs with suitable basecalling, alignment, SAMtools,
   slow5tools or blue-crab workflows before running this app.

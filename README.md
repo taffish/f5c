@@ -1,17 +1,17 @@
 # f5c
 
-TAFFISH package `1.6-r1` for [f5c 1.6](https://github.com/hasindu2008/f5c), a command-line toolkit for Oxford Nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation.
+TAFFISH package `1.7-r1` for [f5c 1.7](https://github.com/hasindu2008/f5c), a command-line toolkit for Oxford Nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation.
 
 Package identity:
 
 - name: `f5c`
 - command: `taf-f5c`
 - kind: `tool`
-- version: `1.6-r1`
-- image: `ghcr.io/taffish/f5c:1.6-r1`
+- version: `1.7-r1`
+- image: `ghcr.io/taffish/f5c:1.7-r1`
 - native platforms: `linux/amd64`, `linux/arm64`
-- upstream release: `v1.6`
-- runtime identity: `F5C 1.6`
+- upstream release: `v1.7`
+- runtime identity: `F5C 1.7`
 - TAFFISH app license: Apache-2.0
 
 ## Installation
@@ -31,7 +31,8 @@ taf install f5c
 - FAST5 through HDF5, including the ONT VBZ HDF5 plugin
 - SLOW5/BLOW5 with zstd support
 - HTSlib-backed BAM/BAI and FASTA access
-- Built-in R9, R10 and RNA004 model paths provided by f5c 1.6
+- Built-in R9, R10 and RNA004 model paths provided by f5c 1.7
+- Experimental `eventalign --read-kmer` output with read positions and read k-mers
 
 This release is a CPU build for native `linux/amd64` and `linux/arm64`. Upstream CUDA and experimental ROCm builds are separate accelerator variants and are not included in this image.
 
@@ -74,6 +75,21 @@ taf-f5c f5c eventalign \
   -t 8 > eventalign.tsv
 ```
 
+f5c 1.7 also provides the experimental `--read-kmer` flag for TSV event
+alignment. It appends `read_pos` and `read_kmer` columns; upstream recommends
+caution while this interface remains experimental:
+
+```bash
+taf-f5c f5c eventalign \
+  -r reads.fastq \
+  -b reads.sorted.bam \
+  -g reference.fa \
+  --slow5 reads.blow5 \
+  --print-read-names \
+  --read-kmer \
+  -t 8 > eventalign-with-read-kmers.tsv
+```
+
 For FAST5 input, replace the SLOW5 index command with a directory-based index:
 
 ```bash
@@ -103,7 +119,7 @@ f5c does not basecall reads, align reads, sort/index BAM files, convert POD5 to 
 
 The reads file, signal file and BAM must describe the same read identifiers. A BAM index (`.bai`) and a reference FASTA index (`.fai`) are normally required by analysis commands. `f5c index` creates the reads database and the SLOW5/BLOW5 index when needed.
 
-Modern FAST5 data may use ONT VBZ compression. This package includes ONT VBZ plugin 1.0.13 and sets `HDF5_PLUGIN_PATH` automatically. POD5 is not a direct f5c 1.6 input format.
+Modern FAST5 data may use ONT VBZ compression. This package includes ONT VBZ plugin 1.0.13 and sets `HDF5_PLUGIN_PATH` automatically. POD5 is not a direct f5c 1.7 input format.
 
 ## Output boundaries
 
@@ -119,7 +135,7 @@ Output interpretation, thresholds, pore/model selection and scientific validatio
 
 The offline smoke suite independently checks the exact runtime identity, every
 public command interface, SLOW5/BLOW5 indexing, methylation calling,
-event alignment, resquiggling, both frequency utilities, a real FAST5
+event alignment including the experimental read-kmer columns, resquiggling, both frequency utilities, a real FAST5
 methylation path, and ONT VBZ-compressed FAST5 access. Each formal smoke mode
 creates its own inputs and outputs in a fresh container.
 
@@ -129,13 +145,13 @@ or study-level scientific validation.
 
 ## Reproducibility and licensing
 
-The image builds the exact `v1.6` source archive at commit `e8e3942e65a095c05412ca9b15035214cb509e1e`, verifies source downloads by SHA-256, builds the upstream-selected HTSlib 1.9 locally with remote backends disabled, and uses a checksum-locked minimal HDF5 1.10.8 shared build for local FAST5/VBZ access. It records Debian package and source provenance inside `/opt/f5c/share/provenance/`.
+The image builds the exact `v1.7` source archive at commit `08441cd9dbc7e48f4a5a977da3a739625f612f12`, verifies source downloads by SHA-256, builds the upstream-selected HTSlib 1.9 locally with remote backends disabled, and uses a checksum-locked minimal HDF5 1.10.8 shared build for local FAST5/VBZ access. It records Debian package and source provenance inside `/opt/f5c/share/provenance/`.
 
 The TAFFISH app repository is Apache-2.0. f5c and bundled slow5lib are MIT-licensed; f5c documents Scrappie-derived MPL-2.0 code, the bundled ONT VBZ plugin is MPL-2.0, and HDF5 retains its upstream license. License texts are retained in `/opt/f5c/share/licenses/`.
 
 ## Upstream
 
 - Source: <https://github.com/hasindu2008/f5c>
-- Release: <https://github.com/hasindu2008/f5c/releases/tag/v1.6>
+- Release: <https://github.com/hasindu2008/f5c/releases/tag/v1.7>
 - Manual: <https://hasindu2008.github.io/f5c/docs/commands>
 - DOI: <https://doi.org/10.1186/s12859-020-03697-x>

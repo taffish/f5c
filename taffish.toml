@@ -1,7 +1,7 @@
 [package]
 name = "f5c"
 kind = "tool"
-version = "1.6"
+version = "1.7"
 release = 1
 license = "Apache-2.0"
 main = "src/main.taf"
@@ -17,7 +17,7 @@ pipe = true
 command_mode = true
 
 [container]
-image = "ghcr.io/taffish/f5c:1.6-r1"
+image = "ghcr.io/taffish/f5c:1.7-r1"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64,linux/arm64"
 
@@ -25,7 +25,7 @@ build_platforms = "linux/amd64,linux/arm64"
 domain = "bio"
 categories = ["nanopore", "epigenomics", "methylation", "signal-processing", "long-read"]
 keywords = ["f5c", "Oxford Nanopore", "FAST5", "SLOW5", "BLOW5", "methylation", "eventalign", "resquiggle", "m6anet", "R9", "R10", "RNA004"]
-description = "f5c 1.6 CPU toolkit for nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation."
+description = "f5c 1.7 CPU toolkit for nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation."
 
 [upstream]
 name = "f5c"
@@ -33,10 +33,10 @@ type = "github"
 repo = "hasindu2008/f5c"
 homepage = "https://hasindu2008.github.io/f5c/"
 manual = "https://hasindu2008.github.io/f5c/docs/commands"
-release_url = "https://github.com/hasindu2008/f5c/releases/tag/v1.6"
-downloads = "https://github.com/hasindu2008/f5c/archive/refs/tags/v1.6.tar.gz"
-version = "1.6"
-commit = "e8e3942e65a095c05412ca9b15035214cb509e1e"
+release_url = "https://github.com/hasindu2008/f5c/releases/tag/v1.7"
+downloads = "https://github.com/hasindu2008/f5c/archive/refs/tags/v1.7.tar.gz"
+version = "1.7"
+commit = "08441cd9dbc7e48f4a5a977da3a739625f612f12"
 license = "MIT; bundled Scrappie-derived code and VBZ plugin components under MPL-2.0"
 citation = "Gamaarachchi H et al. GPU accelerated adaptive banded event alignment for rapid comparative nanopore signal analysis. BMC Bioinformatics 21, 343 (2020)."
 doi = "10.1186/s12859-020-03697-x"

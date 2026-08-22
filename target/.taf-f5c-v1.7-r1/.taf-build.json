@@ -1,0 +1,6 @@
+{
+  "artifact": "taf-f5c-v1.7-r1",
+  "schema": "taffish.build/v1",
+  "source_sha256": "e9b33b6b36e2dd519c874979b68d327ff9e59c22a1bab14254043900aac1491b",
+  "wrapper_sha256": "91b18744fc6e9599f910a1d76cbcc98b641741beaa98d6bfd4e142f1c541a820"
+}

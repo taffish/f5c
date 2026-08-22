@@ -1,9 +1,9 @@
 FROM debian:12-slim AS builder
 
-ARG F5C_VERSION=1.6
-ARG F5C_TAG=v1.6
-ARG F5C_COMMIT=e8e3942e65a095c05412ca9b15035214cb509e1e
-ARG F5C_SOURCE_SHA256=e44536fe23f4455d71ad686db43a01bcc5cb0d48c39c347cac201cc681a51020
+ARG F5C_VERSION=1.7
+ARG F5C_TAG=v1.7
+ARG F5C_COMMIT=08441cd9dbc7e48f4a5a977da3a739625f612f12
+ARG F5C_SOURCE_SHA256=78befc1ddc3e22bd7dc93a562d0de533884e60b567f95152c80a29bd71767b8f
 ARG HTSLIB_VERSION=1.9
 ARG HTSLIB_SOURCE_SHA256=e04b877057e8b3b8425d957f057b42f0e8509173621d3eccaedd0da607d9929a
 ARG HDF5_VERSION=1_10_8
@@ -173,7 +173,7 @@ LABEL org.opencontainers.image.title="f5c" \
       org.opencontainers.image.source="https://github.com/hasindu2008/f5c" \
       org.opencontainers.image.licenses="Apache-2.0 AND MIT AND MPL-2.0 AND HDF5"
 
-ARG F5C_VERSION=1.6
+ARG F5C_VERSION=1.7
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/f5c/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
