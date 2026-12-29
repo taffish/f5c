@@ -1,40 +1,33 @@
 # f5c
 
-TAFFISH package `1.7-r1` for [f5c 1.7](https://github.com/hasindu2008/f5c), a command-line toolkit for Oxford Nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation.
+f5c analyzes nanopore signals to report event alignments, methylation calls and methylation frequencies.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `f5c`
-- command: `taf-f5c`
-- kind: `tool`
-- version: `1.7-r1`
-- image: `ghcr.io/taffish/f5c:1.7-r1`
-- native platforms: `linux/amd64`, `linux/arm64`
-- upstream release: `v1.7`
-- runtime identity: `F5C 1.7`
-- TAFFISH app license: Apache-2.0
+**TAFFISH Tool** · `f5c` · `1.7-r1` · [Upstream](https://hasindu2008.github.io/f5c/) · [TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-```bash
-taf install f5c
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install f5c 1.7-r1
 ```
 
-## What is included
+## Quick Start
 
-- `f5c index`
-- `f5c call-methylation`
-- `f5c eventalign`
-- `f5c resquiggle`
-- `f5c meth-freq`
-- `f5c freq-merge`
-- FAST5 through HDF5, including the ONT VBZ HDF5 plugin
-- SLOW5/BLOW5 with zstd support
-- HTSlib-backed BAM/BAI and FASTA access
-- Built-in R9, R10 and RNA004 model paths provided by f5c 1.7
-- Experimental `eventalign --read-kmer` output with read positions and read k-mers
+Start with a per-read `methylation.tsv` from `f5c call-methylation` in a writable directory. Choose a fresh output name.
 
-This release is a CPU build for native `linux/amd64` and `linux/arm64`. Upstream CUDA and experimental ROCm builds are separate accelerator variants and are not included in this image.
+```sh
+taf-f5c-v1.7-r1 f5c meth-freq  -i methylation.tsv  -o methylation-frequency.tsv
+```
+
+Read `methylation-frequency.tsv` for the aggregated methylation frequencies.
 
 ## Usage
 
@@ -113,7 +106,17 @@ This literal-quote form has been verified through the generated wrapper; normal
 shell quoting without the embedded single quotes is insufficient in the current
 TAFFISH command-mode implementation.
 
-## Input and preprocessing boundaries
+### TAFFISH help
+
+```sh
+taf-f5c-v1.7-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Input and preprocessing boundaries
 
 f5c does not basecall reads, align reads, sort/index BAM files, convert POD5 to FAST5/SLOW5, or convert FAST5 to SLOW5/BLOW5. Prepare those artifacts with appropriate upstream tools such as a basecaller, aligner, SAMtools, `slow5tools`, or `blue-crab`. The image does not silently invoke any of those executables and its HTSlib build intentionally disables remote URL/cloud input backends.
 
@@ -121,7 +124,7 @@ The reads file, signal file and BAM must describe the same read identifiers. A B
 
 Modern FAST5 data may use ONT VBZ compression. This package includes ONT VBZ plugin 1.0.13 and sets `HDF5_PLUGIN_PATH` automatically. POD5 is not a direct f5c 1.7 input format.
 
-## Output boundaries
+### Output boundaries
 
 - `call-methylation` writes per-read methylation calls, usually to stdout.
 - `meth-freq` aggregates per-read calls into site/group frequencies.
@@ -131,7 +134,59 @@ Modern FAST5 data may use ONT VBZ compression. This package includes ONT VBZ plu
 
 Output interpretation, thresholds, pore/model selection and scientific validation remain analysis-specific. See the [upstream command reference](https://hasindu2008.github.io/f5c/docs/commands) and [output documentation](https://hasindu2008.github.io/f5c/docs/output).
 
-## Testing scope
+## Technical Details
+
+Release: [v1.7-r1](https://github.com/taffish/f5c/tree/v1.7-r1) · [Package manifest](https://github.com/taffish/f5c/blob/66d386ea331877deb49ea176b4558ba06568ee33/taffish.toml) · Image: `ghcr.io/taffish/f5c:1.7-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH package `1.7-r1` for [f5c 1.7](https://github.com/hasindu2008/f5c), a command-line toolkit for Oxford Nanopore signal indexing, methylation calling, event alignment, resquiggling, and methylation-frequency aggregation.
+
+Package identity:
+
+- name: `f5c`
+- command: `taf-f5c`
+- kind: `tool`
+- version: `1.7-r1`
+- image: `ghcr.io/taffish/f5c:1.7-r1`
+- native platforms: `linux/amd64`, `linux/arm64`
+- upstream release: `v1.7`
+- runtime identity: `F5C 1.7`
+- TAFFISH app license: Apache-2.0
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+```bash
+taf install f5c
+```
+
+</details>
+
+<details>
+<summary>What is included</summary>
+
+- `f5c index`
+- `f5c call-methylation`
+- `f5c eventalign`
+- `f5c resquiggle`
+- `f5c meth-freq`
+- `f5c freq-merge`
+- FAST5 through HDF5, including the ONT VBZ HDF5 plugin
+- SLOW5/BLOW5 with zstd support
+- HTSlib-backed BAM/BAI and FASTA access
+- Built-in R9, R10 and RNA004 model paths provided by f5c 1.7
+- Experimental `eventalign --read-kmer` output with read positions and read k-mers
+
+This release is a CPU build for native `linux/amd64` and `linux/arm64`. Upstream CUDA and experimental ROCm builds are separate accelerator variants and are not included in this image.
+
+</details>
+
+<details>
+<summary>Testing scope</summary>
 
 The offline smoke suite independently checks the exact runtime identity, every
 public command interface, SLOW5/BLOW5 indexing, methylation calling,
@@ -143,15 +198,27 @@ These tiny fixtures validate packaging and runtime integration. They do not
 replace production-scale benchmarking, GPU validation, pore/model selection,
 or study-level scientific validation.
 
-## Reproducibility and licensing
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT; bundled Scrappie-derived code and VBZ plugin components under MPL-2.0.
+
+### Reproducibility and licensing
 
 The image builds the exact `v1.7` source archive at commit `08441cd9dbc7e48f4a5a977da3a739625f612f12`, verifies source downloads by SHA-256, builds the upstream-selected HTSlib 1.9 locally with remote backends disabled, and uses a checksum-locked minimal HDF5 1.10.8 shared build for local FAST5/VBZ access. It records Debian package and source provenance inside `/opt/f5c/share/provenance/`.
 
 The TAFFISH app repository is Apache-2.0. f5c and bundled slow5lib are MIT-licensed; f5c documents Scrappie-derived MPL-2.0 code, the bundled ONT VBZ plugin is MPL-2.0, and HDF5 retains its upstream license. License texts are retained in `/opt/f5c/share/licenses/`.
 
-## Upstream
+### Upstream
 
 - Source: <https://github.com/hasindu2008/f5c>
 - Release: <https://github.com/hasindu2008/f5c/releases/tag/v1.7>
 - Manual: <https://hasindu2008.github.io/f5c/docs/commands>
 - DOI: <https://doi.org/10.1186/s12859-020-03697-x>
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
