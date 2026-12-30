@@ -8,6 +8,10 @@ f5c analyzes nanopore signals to report event alignments, methylation calls and 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+f5c 1.7 provides the CPU-only `f5c` command for nanopore signal indexing, event alignment and methylation analysis. It reads FAST5, including VBZ-compressed files, and SLOW5/BLOW5. Direct POD5 input and GPU acceleration are unavailable.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
