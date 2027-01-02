@@ -8,7 +8,7 @@ f5c is developed by the [f5c project](https://hasindu2008.github.io/f5c/). [TAFF
 
 **TAFFISH Tool** · `f5c` · `1.7-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/f5c) and [GHCR](https://github.com/taffish/f5c/pkgs/container/f5c).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
