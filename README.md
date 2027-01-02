@@ -2,9 +2,14 @@
 
 f5c analyzes nanopore signals to report event alignments, methylation calls and methylation frequencies.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+f5c is developed by the [f5c project](https://hasindu2008.github.io/f5c/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `f5c` · `1.7-r1` · [Upstream](https://hasindu2008.github.io/f5c/) · [TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `f5c` · `1.7-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/f5c/1.7-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/f5c) and [GHCR](https://github.com/taffish/f5c/pkgs/container/f5c).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
